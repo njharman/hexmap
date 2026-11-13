@@ -21,7 +21,7 @@ Changelog = "https://github.com/njharman/hexmap/blob/trunk/CHANGELOG"
 path = "src/hexmap/__init__.py"
 
 [dependency-groups]
-dev = ["pre-commit>=4", "pytest>=9", "pytest-cov>=6", "ruff>=0.17"]
+dev = ["pre-commit>=4", "pytest>=9", "pytest-cov>=7", "ruff>=0.17"]
 
 [tool.pytest.ini_options]
 cache_dir = "$HOME/.cache/pytest/hexmap"
@@ -38,7 +38,41 @@ line-length = 120
 [tool.ruff.format]
 quote-style = "single"
 
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+  "F401", # re-exports
+]
+"src/hexmap/astar.py" = [
+  "T201", # demo output when run as a script
+]
+# TODO: fix commented out debug logging
+"src/hexmap/hexagon.py" = [
+  "ERA001", # commented-out debug logging
+]
+"tests/**" = [
+  "S101", # assert is how pytest works
+  "S108", # temp paths in tests
+  "SLF001", # tests may poke private members
+  "T201", # print in tests is fine
+]
+
 [tool.ruff.lint]
+ignore = [
+  "C408", # dict()/list() calls are fine
+  "COM812", # conflicts with the formatter
+  "COM819", # trailing commas are fine
+  "E501", # line length is the formatter's job
+  "E731", # lambda assignment is fine
+  "RET503", # implicit return None is fine
+  "RUF012", # fix wants typing.ClassVar annotation; no type hints
+  "SIM108", # ternaries allowed, not required
+  "SIM300", # yoda conditions are fine
+  "TRY003", # long messages at raise site are fine
+  # Common domain ignores, add only when the project needs them:
+  # "S311", # random used for games/sim, not crypto
+  # "S603", # subprocess without shell is intended
+  # "S607", # partial executable paths (git, etc.) are intended
+]
 select = [
   "A", # flake8-builtins
   "ASYNC", # flake8-async
@@ -96,38 +130,4 @@ select = [
   "UP", # pyupgrade: drop syntax obsolete for target-version
   "W", # pycodestyle warnings
   "YTT", # sys.version misuse
-]
-ignore = [
-  "C408", # dict()/list() calls are fine
-  "COM812", # conflicts with the formatter
-  "COM819", # trailing commas are fine
-  "E501", # line length is the formatter's job
-  "E731", # lambda assignment is fine
-  "RET503", # implicit return None is fine
-  "RUF012", # fix wants typing.ClassVar annotation; no type hints
-  "SIM108", # ternaries allowed, not required
-  "SIM300", # yoda conditions are fine
-  "TRY003", # long messages at raise site are fine
-  # Common domain ignores, add only when the project needs them:
-  # "S311", # random used for games/sim, not crypto
-  # "S603", # subprocess without shell is intended
-  # "S607", # partial executable paths (git, etc.) are intended
-]
-
-[tool.ruff.lint.per-file-ignores]
-"__init__.py" = [
-  "F401", # re-exports
-]
-"src/hexmap/astar.py" = [
-  "T201", # demo output when run as a script
-]
-# TODO: fix commented out debug logging
-"src/hexmap/hexagon.py" = [
-  "ERA001", # commented-out debug logging
-]
-"tests/**" = [
-  "S101", # assert is how pytest works
-  "S108", # temp paths in tests
-  "SLF001", # tests may poke private members
-  "T201", # print in tests is fine
 ]

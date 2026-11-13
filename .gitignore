@@ -14,3 +14,9 @@ dist
 
 # Local reference articles (third-party content)
 doc/
+
+# Test artifacts
+htmlcov/
+.tox/
+.ruff_cache/
+.coverage.*
